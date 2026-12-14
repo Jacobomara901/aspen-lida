@@ -48,6 +48,16 @@ if (fs.existsSync('../app-configs/' + app['slug'] + '.projectOwner.json')) {
      owner = require('../app-configs/projectOwner.json');
 }
 
+app['discoveryUrl'] = args['discovery-url'] ?? app['discoveryUrl'];
+app['slug'] = args['slug'] ?? app['slug'];
+
+const logoBaseUrl = args['logo-base-url'] ?? app['discoveryUrl'];
+const logoSlug = args['logo-slug'] ?? app['slug'];
+
+function buildTimeLogo(type) {
+     return logoBaseUrl + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=' + type + '&slug=' + logoSlug;
+}
+
 fs.readFile('../code/eas.json', 'utf8', function (err, data) {
      if (err) {
           return console.log(err);
@@ -84,7 +94,7 @@ const app_config = {
      sdkVersion: '55.0.0',
      userInterfaceStyle: 'automatic',
      orientation: 'default',
-     icon: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appIcon&slug=' + app['slug'],
+     icon: buildTimeLogo('appIcon'),
      updates: {
           enabled: true,
           checkAutomatically: 'ON_LOAD',
@@ -93,7 +103,7 @@ const app_config = {
      },
      runtimeVersion: build['build'],
      splash: {
-          image: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appSplash&slug=' + app['slug'],
+          image: buildTimeLogo('appSplash'),
           resizeMode: 'contain',
           backgroundColor: app['background'],
      },
@@ -102,7 +112,7 @@ const app_config = {
           buildNumber: build['build'],
           bundleIdentifier: app['reverseDns'],
           supportsTablet: true,
-          icon: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appIcon&slug=' + app['slug'],
+          icon: buildTimeLogo('appIcon'),
           infoPlist: {
                NSLocationAlwaysAndWhenInUseUsageDescription: 'This app uses your location to find nearby libraries to make logging in easier',
                NSLocationWhenInUseUsageDescription: 'This app uses your location to find nearby libraries to make logging in easier',
@@ -144,10 +154,10 @@ const app_config = {
           versionCode: versionAsInt,
           permissions: ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM', 'CAMERA', 'READ_CALENDAR', 'WRITE_CALENDAR'],
           adaptiveIcon: {
-               foregroundImage: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appIconAndroid&slug=' + app['slug'],
+               foregroundImage: buildTimeLogo('appIconAndroid'),
                backgroundColor: app['background'],
           },
-          icon: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appIconAndroid&slug=' + app['slug'],
+          icon: buildTimeLogo('appIconAndroid'),
           googleServicesFile: '../app-configs/google-services.json',
           config: {
                googleMaps: {
@@ -156,7 +166,7 @@ const app_config = {
           },
      },
      notification: {
-          icon: app['discoveryUrl'] + 'API/SystemAPI?method=getLogoFile&themeId=' + app['themeId'] + '&type=appNotification&slug=' + app['slug'],
+          icon: buildTimeLogo('appNotification'),
      },
      extra: {
           apiUrl: app['discoveryUrl'],
